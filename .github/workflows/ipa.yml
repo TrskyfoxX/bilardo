@@ -1,0 +1,27 @@
+name: iPhone uygulaması
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  derle:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - name: Uygulamayı derle
+        run: bash derle.sh
+      - name: Bilardo.ipa dosyasını hazırla
+        uses: actions/upload-artifact@v7
+        with:
+          path: cikti/Bilardo.ipa
+          archive: false
+          if-no-files-found: error
+      - name: Sanal iPhone'da dene
+        continue-on-error: true
+        run: bash deneme.sh
+      - name: Ekran görüntüsünü hazırla
+        uses: actions/upload-artifact@v7
+        with:
+          path: cikti/ekran.png
+          archive: false
+          if-no-files-found: ignore
