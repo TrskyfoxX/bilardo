@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   derle:
-    runs-on: macos-26
+    runs-on: macos-26-intel # Apple işlemcili Mac'lerde uzun sıra var
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
