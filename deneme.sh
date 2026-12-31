@@ -16,3 +16,9 @@ xcrun simctl install "$TELEFON" build/sanal/Build/Products/Release-iphonesimulat
 xcrun simctl launch "$TELEFON" com.kosesalon.bilardo
 sleep 15
 xcrun simctl io "$TELEFON" screenshot cikti/ekran.png
+# Görüntünün küçük bir kopyasını iş günlüğüne de yaz
+sips -Z 1000 -s format jpeg -s formatOptions 55 cikti/ekran.png --out build/ekran.jpg > /dev/null
+echo "EKRAN-BASI"
+base64 < build/ekran.jpg | fold -w 180
+echo
+echo "EKRAN-SONU"
